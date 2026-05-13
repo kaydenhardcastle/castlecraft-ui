@@ -1,0 +1,13 @@
+$bp-tablet: 1024px;
+
+@mixin dark {
+  :root[data-theme='dark'] & {
+    @content;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) & {
+      @content;
+    }
+  }
+}
